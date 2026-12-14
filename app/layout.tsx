@@ -9,6 +9,7 @@ import './payoneer-refresh.css';
 import './mobile-menu-fix.css';
 import './logo-equal.css';
 import './ph-globe-animation.css';
+import './sacred-campaign.css';
 import FullPageTranslator from '../components/full-page-translator';
 import AnanBot from '../components/anan-bot';
 import FooterCredit from '../components/footer-credit';

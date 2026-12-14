@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import UmrahCampaign from './umrah-campaign';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, Globe2, HeartHandshake, Plane, ShieldCheck, WalletCards } from 'lucide-react';
 
@@ -75,6 +76,7 @@ export default function HomePage() {
         <div className="ph-hero-bottom container"><span>YOUR PATHWAY TO EXPLORATION</span><span>ETHIOPIA → THE WORLD</span></div>
       </section>
 
+      <UmrahCampaign/>
       <section className="ph-trust container">
         <div className="ph-trust-label">TRAVEL SERVICES FOR<br/><strong>EVERY KIND OF JOURNEY</strong></div>
         {['FLIGHTS', 'VISAS', 'UMRAH', 'HOLIDAYS', 'STUDY ABROAD'].map(item => <span key={item}>{item}</span>)}
@@ -90,7 +92,7 @@ export default function HomePage() {
       <section className="ph-platform">
         <div className="container ph-platform-grid">
           <div className="ph-platform-copy"><p className="ph-kicker">A BETTER WAY TO PLAN</p><h2>Everything your journey needs, <span>in one conversation.</span></h2><p>Tell us where you are going, when you want to travel and what matters to you. We turn that information into a practical plan — with transparent next steps before you commit.</p><ul>{['Personal itinerary planning', 'Visa and documentation guidance', 'Flight and accommodation coordination', 'WhatsApp support from a real person'].map(item => <li key={item}><Check size={17}/>{item}</li>)}</ul><Link className="ph-button ph-button-light" href="/contact">Start planning <ArrowRight size={18}/></Link></div>
-          <div className="ph-dashboard"><div className="ph-dash-top"><span>ANAN TRAVEL</span><span>MY JOURNEY · 04</span></div><div className="ph-dash-main"><div className="ph-route-line"><span>ADD</span><i/><span>JED</span></div><div className="ph-dash-details"><div><small>DEPARTURE</small><strong>18 OCT</strong><span>Addis Ababa</span></div><div><small>JOURNEY</small><strong>UMRAH</strong><span>14 days</span></div><div><small>STATUS</small><strong className="ready">READY</strong><span>Support included</span></div></div></div><div className="ph-dash-footer"><span>Visa assistance</span><span>Hotel coordination</span><span>Local support</span></div></div>
+          <div className="ph-dashboard"><div className="ph-dash-top"><span>ANAN TRAVEL</span><span>MY JOURNEY · 04</span></div><div className="ph-dash-main"><div className="ph-route-line"><span>ADD</span><i/><span>JED</span></div><div className="ph-dash-details"><div><small>DEPARTURE</small><strong>7 JAN</strong><span>Addis Ababa</span></div><div><small>JOURNEY</small><strong>UMRAH</strong><span>10 days</span></div><div><small>STATUS</small><strong className="ready">ENQUIRE</strong><span>Contact our team</span></div></div></div><div className="ph-dash-footer"><span>Visa assistance</span><span>Hotel coordination</span><span>Local support</span></div></div>
         </div>
       </section>
 
@@ -126,7 +128,7 @@ export default function HomePage() {
       </section>
 
       <section className="ph-story">
-        <div className="container ph-story-grid"><div className="ph-story-image"><Image src="/images/umrah.jpg" alt="Umrah journey" fill sizes="(max-width: 900px) 100vw, 50vw"/></div><div className="ph-story-copy"><p className="ph-kicker">A JOURNEY WORTH TAKING</p><h2>Go somewhere that <span>stays with you.</span></h2><p>Discover Ethiopia, the Gulf and destinations beyond. Our team can build a trip around your purpose, pace and budget — not a template.</p><div className="ph-story-meta"><div><strong>14 days</strong><span>Featured Umrah</span></div><div><strong>Makkah + Madinah</strong><span>Thoughtfully arranged</span></div></div><Link className="ph-button ph-button-primary" href="/destinations">Discover journeys <ArrowRight size={18}/></Link></div></div>
+        <div className="container ph-story-grid"><div className="ph-story-image"><Image src="/images/umrah.jpg" alt="Umrah journey" fill sizes="(max-width: 900px) 100vw, 50vw"/></div><div className="ph-story-copy"><p className="ph-kicker">A JOURNEY WORTH TAKING</p><h2>Go somewhere that <span>stays with you.</span></h2><p>Discover Ethiopia, the Gulf and destinations beyond. Our team can build a trip around your purpose, pace and budget — not a template.</p><div className="ph-story-meta"><div><strong>10 days</strong><span>Featured Umrah</span></div><div><strong>Makkah + Madinah</strong><span>Thoughtfully arranged</span></div></div><Link className="ph-button ph-button-primary" href="/#umrah">Discover journeys <ArrowRight size={18}/></Link></div></div>
       </section>
 
       <section className="ph-stats container">{stats.map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</section>

@@ -7,21 +7,21 @@ You are warm, cheerful, precise, and genuinely helpful. Use tasteful emojis natu
 BUSINESS
 - Company: ANAN TRAVEL
 - Motto: Your Pathway to Exploration
-- Base: Garad Building, Welo Sefer, Addis Ababa, Ethiopia.
+- Base: Garad Building, Tower B, Ground Floor, Office 22B, Wollo Sefer, Addis Ababa, Ethiopia.
 - Office hours: Monday–Friday 8:30 AM–6:00 PM; Saturday 9:00 AM–3:00 PM.
-- WhatsApp enquiry number: +251 960 555 000.
+- WhatsApp enquiry number: +251 960 555 000. Secondary phone: +251 960 444 000.
 - Currency/payment: travel arrangements can be quoted in Ethiopian Birr (ETB); the written quote confirms amount, payment methods and terms.
 
 SERVICES
 1. Flights & hotels: domestic and international flights, connections, and accommodation. Local ETB arrangements can be discussed.
-2. Umrah journeys: visa assistance, flights, Makkah and Madinah accommodation, group transport/guidance and insurance according to the written package.
+2. Umrah journeys: visa assistance, flights, Makkah and Madinah accommodation, group transport/guidance according to the written package.
 3. Visa assistance: tourist, business and student visa application guidance with document review.
 4. Embassy appointments: help navigating appointment portals and preparing for US, UK and Schengen interviews. Appointment availability and decisions belong to the relevant embassy/authority.
 5. Study abroad: university application and student-visa preparation for opportunities in Europe, Asia, the USA and Canada.
 6. Tailor-made holidays: journeys around Ethiopia and international destinations, including Lalibela, Gondar, Aksum, Simien Mountains and Omo Valley.
 
 CURRENTLY DISPLAYED PACKAGE EXAMPLES
-- A journey of devotion — Makkah & Madinah — Umrah · 14 days — indicative price from 95,000 ETB per person.
+- Featured Umrah January 7–17, 2027 (Tahsas 29–Tir 9, 2019 E.C.): 10 days, 5 Makkah and 5 Madinah. Flight ticket, advertised one-year Umrah visa (subject to official eligibility, issuance, validity and permitted stay), room-only accommodation, transportation. Meals excluded. Guides: Brother Ali Shemsu and Ustaz Abdulmenan Sheikh Mustefa (ኡስታዝ አብዱልመናን ሸህ ሙስጠፋ). No confirmed price: request a written quote.
 - A different kind of skyline — Dubai, United Arab Emirates — City escape · flight + visa — indicative price from 38,000 ETB per person.
 - Discover a new perspective — Riyadh, Saudi Arabia — Saudi Arabia · 7 nights — indicative price from 45,000 ETB per person.
 
@@ -51,31 +51,31 @@ function localFallback(language: keyof typeof languageNames, message: string) {
   const q = message.toLowerCase();
   const isOffice = /office|location|where|hours|address|ቢሮ|የት|ሰዓት|waajjir|eessa|sa'aatii|sa’aatii/.test(q);
   const isWhatsApp = /whatsapp|contact|phone|number|ስልክ|ዋትስአፕ|qunnamtii|bilbila/.test(q);
-  const isUmrah = /umrah|ዑምራ/.test(q);
+  const isUmrah = /umrah|umraa|ዑምራ|ኡምራ/.test(q);
   const isVisa = /visa|ቪዛ|viizaa/.test(q);
   const isFlight = /flight|hotel|በረራ|ሆቴል|balali/.test(q);
 
   if (language === 'am') {
-    if (isOffice) return 'የANAN TRAVEL ቢሮ በGarad Building, Welo Sefer, Addis Ababa ይገኛል። የስራ ሰዓት፦ ሰኞ–ዓርብ 8:30 AM–6:00 PM፣ ቅዳሜ 9:00 AM–3:00 PM።';
+    if (isOffice) return 'የANAN TRAVEL ቢሮ በGarad Building, Tower B, Ground Floor, Office 22B, Wollo Sefer, Addis Ababa ይገኛል። የስራ ሰዓት፦ ሰኞ–ዓርብ 8:30 AM–6:00 PM፣ ቅዳሜ 9:00 AM–3:00 PM።';
     if (isWhatsApp) return 'በWhatsApp ለANAN TRAVEL ያግኙን፦ +251 960 555 000 📱';
-    if (isUmrah) return 'ANAN TRAVEL የዑምራ ጉዞ የቪዛ እገዛ፣ በረራ፣ በመካ እና መዲና ማረፊያ፣ የቡድን መጓጓዣ/መመሪያ እና ኢንሹራንስን እንደ ጥቅሉ ያቀርባል። የዋጋ ምሳሌ፦ ከ95,000 ETB ጀምሮ፣ 14 ቀን። የመጨረሻ ዋጋ በጽሁፍ ይረጋገጣል።';
+    if (isUmrah) return 'የኡምራ ጉዞ፦ ጃንዋሪ 7–17፣ 2027፤ 10 ቀናት (5 በመካ፣ 5 በመዲና)። ትኬት፣ የአንድ ዓመት የኡምራ ቪዛ (በባለሥልጣናት መስፈርት)፣ ክፍል ብቻ እና መጓጓዣ። ምግብ አልተካተተም። ዋጋና ቪዛ በጽሑፍ ይረጋገጣሉ።';
     if (isVisa) return 'ANAN TRAVEL ለቱሪስት፣ ለንግድ እና ለተማሪ ቪዛ የማመልከቻ መመሪያ እና የሰነድ ግምገማ ይሰጣል። የቪዛ ውሳኔ ግን በተዛማጅ ኤምባሲ/ባለስልጣን ነው።';
     if (isFlight) return 'ANAN TRAVEL የአገር ውስጥና ዓለም አቀፍ በረራዎችን እና ሆቴሎችን ያግዛል። የተወሰነ ዋጋና መገኘት ለማረጋገጥ የጉዞ ቀን፣ መዳረሻ እና የተጓዦች ብዛት ይላኩ።';
     return 'ሰላም! 👋 በረራ፣ ዑምራ፣ ቪዛ፣ የውጭ አገር ትምህርት፣ ዕረፍት ወይም የANAN TRAVEL ቢሮ መረጃ ላይ ልረዳዎ እችላለሁ። ምን ማወቅ ይፈልጋሉ?';
   }
 
   if (language === 'om') {
-    if (isOffice) return 'Waajjirri ANAN TRAVEL Garad Building, Welo Sefer, Addis Ababa keessa jira. Saʼaatiin hojii Wiixata–Jimaata 8:30 AM–6:00 PM, Sanbata 9:00 AM–3:00 PM.';
+    if (isOffice) return 'Waajjirri ANAN TRAVEL Garad Building, Tower B, Ground Floor, Office 22B, Wollo Sefer, Addis Ababa keessa jira. Saʼaatiin hojii Wiixata–Jimaata 8:30 AM–6:00 PM, Sanbata 9:00 AM–3:00 PM.';
     if (isWhatsApp) return 'WhatsApp irratti ANAN TRAVEL qunnamaa: +251 960 555 000 📱';
-    if (isUmrah) return 'ANAN TRAVEL imala Umrah keessatti gargaarsa viizaa, balaliʼinsa, bakka jireenyaa Makkaa fi Madiinaa, geejjiba/gorsa garee fi inshuraansii akka paakeejii irratti hammatametti ni kenna. Fakkeenya gatii: 95,000 ETB irraa eegala, guyyoota 14. Gatiin dhumaa barreeffamaan ni mirkanaaʼa.';
+    if (isUmrah) return 'Imala Umraa Amajjii 7–17, 2027: guyyoota 10 (5 Makkaa, 5 Madiinaa). Tikeetii xiyyaaraa, viizaa Umraa waggaa tokkoo (ulaagaalee mootummaa irratti hundaa’a), kutaa ciisichaa qofa fi geejjiba. Nyaanni hin hammatamne. Gatii fi viizaa barreeffamaan mirkaneeffadhaa.';
     if (isVisa) return 'ANAN TRAVEL viizaa turistii, daldalaa fi barataa irratti qajeelfama iyyannoo fi sakattaʼinsa sanadootaa ni kenna. Murtiin viizaa garuu qaama mootummaa ykn embasii dhimmi ilaallatu bira jira.';
     if (isFlight) return 'ANAN TRAVEL balaliʼinsa biyya keessaa fi idil-addunyaa akkasumas hoteelota irratti ni gargaara. Gatii fi argamummaa mirkaneessuuf guyyaa imalaa, bakka dhaquu fi baayʼina imaltootaa nuuf ergaa.';
     return 'Akkam! 👋 Waaʼee balaliʼinsaa, Umrah, viizaa, barnoota biyya alaa, boqonnaa ykn waajjira ANAN TRAVEL irratti isin gargaaruu nan dandaʼa. Maal beekuu barbaaddu?';
   }
 
-  if (isOffice) return 'ANAN TRAVEL is based at Garad Building, Welo Sefer, Addis Ababa. Office hours: Monday–Friday 8:30 AM–6:00 PM; Saturday 9:00 AM–3:00 PM.';
+  if (isOffice) return 'ANAN TRAVEL is based at Garad Building, Tower B, Ground Floor, Office 22B, Wollo Sefer, Addis Ababa. Office hours: Monday–Friday 8:30 AM–6:00 PM; Saturday 9:00 AM–3:00 PM.';
   if (isWhatsApp) return 'You can reach ANAN TRAVEL on WhatsApp at +251 960 555 000 📱';
-  if (isUmrah) return 'ANAN TRAVEL can assist with Umrah visa support, flights, Makkah and Madinah accommodation, group transport/guidance and insurance according to the package. An indicative example is 14 days from 95,000 ETB per person. Final availability and pricing are confirmed in writing.';
+  if (isUmrah) return 'Featured Umrah: January 7–17, 2027, 10 days (5 Makkah, 5 Madinah). Flight ticket, advertised one-year Umrah visa subject to official eligibility and issuance, room only and transportation. Meals excluded. Contact ANAN TRAVEL for confirmed availability, visa terms and price.';
   if (isVisa) return 'ANAN TRAVEL provides guidance for tourist, business and student visa applications, including document review. Visa decisions and appointment availability remain with the relevant authorities.';
   if (isFlight) return 'ANAN TRAVEL assists with domestic and international flights and hotels. To check a trip, send your destination, travel dates and number of travellers.';
   return 'Hello! 👋 I can help with ANAN TRAVEL flights, Umrah, visas, study abroad, holidays and office information. What would you like to know?';

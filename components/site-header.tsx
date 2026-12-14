@@ -7,7 +7,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown, Globe2, Menu, X } from 'lucide-r
 const productLinks = [
   ['Flights & hotels', 'Compare routes and arrange stays', '/services'],
   ['Visa assistance', 'Guidance for global applications', '/services'],
-  ['Umrah journeys', 'Flights, visas and accommodation', '/services'],
+  ['Umrah journeys', '10-day featured journey', '/#umrah'],
   ['Tailor-made holidays', 'Trips built around you', '/destinations'],
 ];
 
