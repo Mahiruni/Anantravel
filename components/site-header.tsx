@@ -1,77 +1,25 @@
 'use client';
-
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronDown, Globe2, Menu, X } from 'lucide-react';
-
-const productLinks = [
-  ['Flights & hotels', 'Compare routes and arrange stays', '/services'],
-  ['Visa assistance', 'Guidance for global applications', '/services'],
-  ['Umrah journeys', '10-day featured journey', '/#umrah'],
-  ['Tailor-made holidays', 'Trips built around you', '/destinations'],
-];
-
-const navLinks = [
-  ['Services', '/services'],
-  ['Destinations', '/destinations'],
-  ['About', '/about'],
-  ['FAQ', '/faq'],
-] as const;
-
-export default function SiteHeader() {
-  const [open, setOpen] = useState(false);
-  const [productsOpen, setProductsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [open]);
-
-  return (
-    <header className={`ph-header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
-      <div className="ph-header-inner">
-        <Link className="ph-logo" href="/" onClick={() => { setOpen(false); setProductsOpen(false); }} aria-label="ANAN TRAVEL — Your pathway to exploration">
-          <span className="ph-logo-wordmark">
-            <img className="ph-logo-mark" src="/images/anan-travel-logo.svg" alt="" aria-hidden="true" />
-            <span>ANAN</span><b>TRAVEL</b>
-          </span>
-          <small className="ph-logo-tagline">YOUR PATHWAY TO EXPLORATION</small>
-        </Link>
-
-        <nav className="ph-nav" aria-label="Primary navigation">
-          <div className="ph-nav-dropdown-wrap">
-            <button className="ph-nav-trigger" type="button" onClick={() => setProductsOpen(v => !v)} aria-expanded={productsOpen}>Services <ChevronDown size={15}/></button>
-            {productsOpen && <div className="ph-dropdown" onMouseLeave={() => setProductsOpen(false)}><div className="ph-dropdown-label">TRAVEL SERVICES</div>{productLinks.map(([title, description, href]) => <Link href={href} key={title} onClick={() => setProductsOpen(false)}><span className="ph-dropdown-icon"><Globe2 size={18}/></span><span><strong>{title}</strong><small>{description}</small></span><ArrowUpRight size={16}/></Link>)}</div>}
-          </div>
-          {navLinks.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-        </nav>
-
-        <div className="ph-header-actions">
-          <Link className="ph-login" href="/contact">Contact</Link>
-          <Link className="ph-header-cta" href="/contact">Plan your journey <ArrowUpRight size={15}/></Link>
-          <button className="ph-menu" type="button" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="ph-mobile-menu" aria-label={open ? 'Close navigation' : 'Open navigation'}>{open ? <X size={23}/> : <Menu size={23}/>}</button>
-        </div>
-      </div>
-
-      <div id="ph-mobile-menu" className={`ph-mobile ${open ? 'visible' : ''}`} aria-hidden={!open}>
-        <div className="ph-mobile-inner">
-          <div className="ph-mobile-kicker">ANAN TRAVEL · ADDIS ABABA</div>
-          <div className="ph-mobile-links">
-            {productLinks.map(([title, description, href], i) => <Link href={href} key={title} onClick={() => setOpen(false)}><span>0{i + 1}</span><div><strong>{title}</strong><small>{description}</small></div><ArrowRight size={18}/></Link>)}
-            <Link href="/destinations" onClick={() => setOpen(false)}><span>05</span><div><strong>Destinations</strong><small>Explore where you can go</small></div><ArrowRight size={18}/></Link>
-            <Link href="/about" onClick={() => setOpen(false)}><span>06</span><div><strong>About ANAN</strong><small>Meet the team</small></div><ArrowRight size={18}/></Link>
-          </div>
-          <Link className="ph-mobile-cta" href="/contact" onClick={() => setOpen(false)}>Plan your journey <ArrowUpRight size={18}/></Link>
-        </div>
-      </div>
-    </header>
-  );
+import {usePathname} from 'next/navigation';
+import {useEffect,useRef,useState} from 'react';
+import {ArrowUpRight,Globe2,Menu,X,Phone,ArrowRight} from 'lucide-react';
+import {useAnanLanguage,type Lang} from './anan-language';
+const words={
+ en:{home:'Home',services:'Services',destinations:'Destinations',umrah:'Umrah',about:'About',faq:'FAQ',contact:'Contact',plan:'Plan a journey',menu:'Explore ANAN',close:'Close menu',open:'Open menu',language:'Language',tag:'YOUR PATHWAY TO EXPLORATION'},
+ am:{home:'መነሻ',services:'አገልግሎቶች',destinations:'መዳረሻዎች',umrah:'ኡምራ',about:'ስለ እኛ',faq:'ጥያቄዎች',contact:'ያግኙን',plan:'ጉዞዎን ያቅዱ',menu:'አናን ትራቭል',close:'ማውጫ ዝጋ',open:'ማውጫ ክፈት',language:'ቋንቋ',tag:'የጉዞዎ መንገድ'},
+ om:{home:'Seensa',services:'Tajaajiloota',destinations:'Bakkeewwan',umrah:'Umraa',about:'Waa’ee keenya',faq:'Gaaffilee',contact:'Nu qunnamaa',plan:'Imala qopheessaa',menu:'ANAN daawwadhaa',close:'Baafata cufi',open:'Baafata bani',language:'Afaan',tag:'DAANDII KEESSAN GARA DAWWANNAATTI'}
+} as const;
+export default function SiteHeader(){
+ const {lang,change}=useAnanLanguage();const t=words[lang];const pathname=usePathname();const [open,setOpen]=useState(false);const [scrolled,setScrolled]=useState(false);const menuButton=useRef<HTMLButtonElement>(null);const first=useRef<HTMLAnchorElement>(null);
+ const nav=[{name:t.home,href:'/'},{name:t.services,href:'/services'},{name:t.destinations,href:'/destinations'},{name:t.umrah,href:'/#umrah'},{name:t.about,href:'/about'},{name:t.faq,href:'/faq'}];
+ useEffect(()=>{const scroll=()=>setScrolled(window.scrollY>12);scroll();window.addEventListener('scroll',scroll,{passive:true});return()=>window.removeEventListener('scroll',scroll)},[]);
+ useEffect(()=>{if(!open)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';first.current?.focus();const close=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);menuButton.current?.focus()}};window.addEventListener('keydown',close);return()=>{document.body.style.overflow=old;window.removeEventListener('keydown',close)}},[open]);
+ useEffect(()=>{setOpen(false)},[pathname]);
+ const language=<label className="ed-language"><Globe2 size={16} aria-hidden="true"/><select aria-label={t.language} value={lang} onChange={e=>change(e.target.value as Lang)}><option value="en">EN</option><option value="am">አማ</option><option value="om">OM</option></select></label>;
+ return <header className={'ed-header'+(scrolled?' ed-scrolled':'')+(open?' ed-open':'')}>
+ <div className="ed-header-inner"><Link href="/" className="ed-brand" aria-label="ANAN TRAVEL" onClick={()=>setOpen(false)}><img src="/images/anan-travel-logo.svg" alt="" width="58" height="36"/><span><strong>ANAN <b>TRAVEL</b></strong><small>{t.tag}</small></span></Link>
+ <nav className="ed-nav" aria-label={t.menu}>{nav.map(n=><Link key={n.href} href={n.href} aria-current={pathname===n.href?'page':undefined}>{n.name}</Link>)}</nav>
+ <div className="ed-header-actions">{language}<Link className="ed-header-contact" href="/contact">{t.contact}<ArrowUpRight size={15}/></Link><button ref={menuButton} className="ed-menu-button" type="button" aria-label={open?t.close:t.open} aria-expanded={open} aria-controls="ed-mobile-menu" onClick={()=>setOpen(v=>!v)}>{open?<X size={27}/>:<Menu size={27}/>}</button></div></div>
+ {open&&<><button className="ed-menu-backdrop" aria-label={t.close} onClick={()=>setOpen(false)}/><nav id="ed-mobile-menu" aria-label={t.menu} className="ed-mobile"><p className="ed-menu-caption">ANAN TRAVEL / 01</p><h2>{t.menu}<span>.</span></h2><div className="ed-mobile-links">{nav.map((n,i)=><Link key={n.href} ref={i===0?first:undefined} href={n.href} onClick={()=>setOpen(false)}><small>0{i+1}</small><span>{n.name}</span><ArrowUpRight size={20}/></Link>)}</div><Link className="ed-mobile-plan" href="/contact" onClick={()=>setOpen(false)}>{t.plan}<ArrowRight size={20}/></Link><a className="ed-mobile-phone" href="tel:+251960555000"><Phone size={15}/>+251 960 555 000</a></nav></>}
+ </header>
 }
