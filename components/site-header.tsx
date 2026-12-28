@@ -16,7 +16,7 @@ export default function SiteHeader(){
  useEffect(()=>{if(!open)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';first.current?.focus();const close=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);menuButton.current?.focus()}};window.addEventListener('keydown',close);return()=>{document.body.style.overflow=old;window.removeEventListener('keydown',close)}},[open]);
  useEffect(()=>{setOpen(false)},[pathname]);
  const language=<label className="ed-language"><Globe2 size={16} aria-hidden="true"/><select aria-label={t.language} value={lang} onChange={e=>change(e.target.value as Lang)}><option value="en">EN</option><option value="am">አማ</option><option value="om">OM</option></select></label>;
- return <header className={'ed-header'+(scrolled?' ed-scrolled':'')+(open?' ed-open':'')}>
+ return <header lang={lang} className={'ed-header'+(scrolled?' ed-scrolled':'')+(open?' ed-open':'')}>
  <div className="ed-header-inner"><Link href="/" className="ed-brand" aria-label="ANAN TRAVEL" onClick={()=>setOpen(false)}><img src="/images/anan-travel-logo.svg" alt="" width="58" height="36"/><span><strong>ANAN <b>TRAVEL</b></strong><small>{t.tag}</small></span></Link>
  <nav className="ed-nav" aria-label={t.menu}>{nav.map(n=><Link key={n.href} href={n.href} aria-current={pathname===n.href?'page':undefined}>{n.name}</Link>)}</nav>
  <div className="ed-header-actions">{language}<Link className="ed-header-contact" href="/contact">{t.contact}<ArrowUpRight size={15}/></Link><button ref={menuButton} className="ed-menu-button" type="button" aria-label={open?t.close:t.open} aria-expanded={open} aria-controls="ed-mobile-menu" onClick={()=>setOpen(v=>!v)}>{open?<X size={27}/>:<Menu size={27}/>}</button></div></div>

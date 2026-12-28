@@ -19,3 +19,4 @@ body svg.lucide{stroke-width:1.75;flex-shrink:0}
 body :focus-visible{outline:3px solid #ae8114;outline-offset:4px}
 @media(max-width:760px){.advice{grid-template-columns:1fr;padding:32px 0}.links{grid-template-columns:repeat(2,minmax(0,1fr))}.links a{flex-direction:column;justify-content:center;text-align:center;font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.links svg{transition:transform .2s}.links a:hover svg{transform:translateY(-3px)}}
+@media(max-width:760px){.discover,.trail,.content-hero h1,.journey-picker button{overflow-wrap:anywhere}.links a{min-width:0}.ed-header .ed-menu-button,.ed-header select{min-height:44px}.site-footer nav.site-social-row{justify-content:flex-start}}
