@@ -1,0 +1,2 @@
+import Link from 'next/link'
+export default function Missing(){return <main className="discover local"><p>ANAN TRAVEL / 404</p><h1>We couldn’t find that page.</h1><Link href="/">Return home</Link> · <Link href="/travel-guides">Explore travel guides</Link></main>}

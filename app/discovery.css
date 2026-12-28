@@ -1,0 +1,22 @@
+.trail,.discover{width:min(88%,1160px);margin:auto;color:#10243d;line-height:1.65}
+.trail{padding:16px 0;font-size:14px}
+.trail a,.discover a{text-decoration:underline;text-underline-offset:4px}
+.discover h2{font:400 clamp(26px,3vw,40px)/1.15 Georgia,serif;letter-spacing:-.025em;margin:0 0 14px}
+.discover p{margin:12px 0 20px;max-width:65ch}
+.advice,.links{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;padding:52px 0;border-top:1px solid #d7dfe6}
+.advice img{width:100%;height:clamp(210px,25vw,340px);object-fit:cover;border-radius:16px}
+.links{grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px}
+.links a,.book a,.site-social-row a{display:inline-flex;align-items:center;gap:10px;padding:12px;min-height:46px;border-radius:10px;text-decoration:none}
+.links a{background:#f0f3f6;font-size:15px;font-weight:600}
+.links a:hover,.book a:hover{background:#f3d595;color:#081528}
+.book{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.book a{color:#081528;background:#f3d595;padding:12px 20px;font-weight:600}
+.local{padding:50px 0}
+.local input{max-width:100%;border:1px solid #526378;padding:12px;border-radius:8px}
+.site-footer nav.site-social-row{display:flex;flex-wrap:wrap;gap:12px}
+.site-footer nav.site-social-row a{width:auto;height:auto;border:0;color:#faf8f2;background:none;font-size:15px}
+body svg.lucide{stroke-width:1.75;flex-shrink:0}
+body :focus-visible{outline:3px solid #ae8114;outline-offset:4px}
+@media(max-width:760px){.advice{grid-template-columns:1fr;padding:32px 0}.links{grid-template-columns:repeat(2,minmax(0,1fr))}.links a{flex-direction:column;justify-content:center;text-align:center;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.links svg{transition:transform .2s}.links a:hover svg{transform:translateY(-3px)}}
+@media(max-width:760px){.discover,.trail,.content-hero h1,.journey-picker button{overflow-wrap:anywhere}.links a{min-width:0}.ed-header .ed-menu-button,.ed-header select{min-height:44px}.site-footer nav.site-social-row{justify-content:flex-start}}

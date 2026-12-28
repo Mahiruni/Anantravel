@@ -1,14 +1,2 @@
-import type { MetadataRoute } from 'next';
-
-const siteUrl = 'https://www.anantravelagency.com';
-
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: siteUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-  ];
-}
+import {pages,origin,languages,langs} from '@/lib/travel'
+export default function sitemap(){return Object.keys(pages).map(s=>({url:origin+'/'+s,...(!s||langs.includes(s)?{alternates:{languages}}:{})}))}
