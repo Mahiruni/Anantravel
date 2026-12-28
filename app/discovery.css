@@ -50,23 +50,15 @@ body.reading-umrah :is(.anan-contact-fabs,.ananbot-launcher,.back-to-top){visibi
 /* Original multilingual campaign artwork. Preserve the entire poster, including the guides and contacts. */
 #umrah .sacred-panel .sacred-poster{display:flex;flex-direction:column;justify-content:center;align-items:center;align-self:center;min-width:0;padding:clamp(12px,2vw,24px);gap:12px;color:#081528;background:#faf8f2;border-radius:12px;margin:clamp(10px,2vw,24px);text-decoration:none}
 #umrah .sacred-poster img{display:block;max-width:100%;width:100%;height:auto;object-fit:contain;border-radius:4px}
-#umrah .poster-expand{font-size:13px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;color:#004b98;min-height:44px}
-#umrah .sacred-poster:hover .poster-expand{text-decoration:underline}
 #umrah .sacred-poster:focus-visible{outline:3px solid #d4af37;outline-offset:3px}
 @media(max-width:950px){
 #umrah .sacred-panel .sacred-poster{padding:8px;margin:10px;align-self:stretch}
-#umrah .poster-expand{font-size:12px}
 }
 
 /* Exact original poster assets, always shown in their full 3:4 aspect ratio. */
 #umrah .sacred-panel .poster-carousel{gap:6px;box-sizing:border-box}
-#umrah .poster-stage{width:100%;position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:#faf8f2;border-radius:5px;touch-action:pan-y}
+#umrah .poster-stage{width:100%;position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:#faf8f2;border-radius:5px;touch-action:pan-y;border:0;padding:0;cursor:pointer}
 #umrah .poster-stage img.poster-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateX(2%);transition:opacity .65s ease,transform .65s ease;pointer-events:none;margin:0}
 #umrah .poster-stage img.poster-slide.active{opacity:1;transform:translateX(0);z-index:1}
-#umrah .poster-controls{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;flex-wrap:wrap}
-#umrah .poster-controls button{display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;padding:7px;border:1px solid #004b9825;border-radius:8px;background:white;color:#004b98;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
-#umrah .poster-languages{display:flex;gap:4px;align-items:center}
-#umrah .poster-controls button[aria-pressed=true]{background:#004b98;color:white;border-color:#004b98}
-#umrah .poster-controls button:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
 #umrah .poster-stage:focus-visible{outline:3px solid #d4af37;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#umrah .poster-stage img.poster-slide{transition:none;transform:none}}
