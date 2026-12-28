@@ -120,3 +120,6 @@ body .content-grid article svg{color:#94702d}
 }
 
 @media(max-width:380px){.ed-header-inner{padding-inline:10px;gap:5px}.ed-brand{gap:5px}.ed-brand strong{font-size:clamp(15px,4.7vw,18px)}.ed-brand img{width:32px}.ed-header-actions{gap:2px}}
+
+/* Match the official winged-globe brand blue. */
+.ed-header .ed-brand strong{color:#004b98}
