@@ -11,7 +11,7 @@ const words={
 } as const;
 export default function SiteHeader(){
  const {lang,change}=useAnanLanguage();const t=words[lang];const pathname=usePathname();const [open,setOpen]=useState(false);const [scrolled,setScrolled]=useState(false);const menuButton=useRef<HTMLButtonElement>(null);const first=useRef<HTMLAnchorElement>(null);
- const nav=[{name:t.home,href:'/'},{name:t.services,href:'/services'},{name:t.destinations,href:'/destinations'},{name:t.umrah,href:'/#umrah'},{name:t.about,href:'/about'},{name:t.faq,href:'/faq'}];
+ const nav=[{name:t.home,href:lang==='en'?'/':'/'+lang},{name:t.services,href:'/services'},{name:t.destinations,href:'/destinations'},{name:t.umrah,href:'/umrah'},{name:t.about,href:'/about'},{name:t.faq,href:'/faq'}];
  useEffect(()=>{const scroll=()=>setScrolled(window.scrollY>12);scroll();window.addEventListener('scroll',scroll,{passive:true});return()=>window.removeEventListener('scroll',scroll)},[]);
  useEffect(()=>{if(!open)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';first.current?.focus();const close=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);menuButton.current?.focus()}};window.addEventListener('keydown',close);return()=>{document.body.style.overflow=old;window.removeEventListener('keydown',close)}},[open]);
  useEffect(()=>{setOpen(false)},[pathname]);

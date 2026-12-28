@@ -1,0 +1,10 @@
+'use client'
+import {useState} from 'react'
+import Link from 'next/link'
+import {Search} from 'lucide-react'
+const entries=[["umrah","Umrah from Ethiopia","Plan your first journey from Addis Ababa to Makkah and Madinah with a clear flight, hotel and transfer itinerary."],["umrah-packages-ethiopia","Umrah packages and prices from Ethiopia in 2027","Compare Umrah quotes in Ethiopian birr by room occupancy, flights, hotel nights and included transfers."],["ramadan-umrah","Ramadan Umrah 2027 from Ethiopia","Plan a Ramadan stay around preferred nights, prayer times, meals and travel days in Makkah and Madinah."],["flights","Flight booking from Addis Ababa","Compare international air tickets from Ethiopia by baggage, connection time and change fees."],["visa-assistance","Visa assistance in Ethiopia","Prepare questions about Saudi Arabia and other destinations with an Addis Ababa travel adviser."],["hotels","Hotel reservations and room planning","Choose rooms by real travel times, bed layout, accessibility and cancellation terms."],["dubai","Dubai travel packages from Ethiopia","Build a Dubai city break around flights from Addis Ababa, your hotel district and airport transfers."],["makkah","Makkah travel guide for Umrah","Plan hotel access, group meeting points and transfers for your stay in Makkah."],["madinah","Madinah travel guide for pilgrims","Organize your arrival, hotel stay and onward journey in Madinah with room for rest and prayer."]]
+export default function GuideSearch(){
+ const [term,set]=useState('')
+ const found=entries.filter(e=>e.join(' ').toLowerCase().includes(term.trim().toLowerCase()))
+ return <section className="discover local"><label><Search/> Search guides <input type="search" value={term} onChange={e=>set(e.target.value)}/></label><div aria-live="polite">{found.map(([s,title])=><p key={s}><Link href={'/'+s}>{title}</Link></p>)}{!found.length&&<p>Try “flight”, “hotel” or “Umrah”.</p>}</div></section>
+}
