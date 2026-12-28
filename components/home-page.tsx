@@ -1,7 +1,8 @@
 'use client';
+import {useState} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {ArrowUpRight,ArrowRight,ArrowDown,Plane,Globe2,HeartHandshake,Compass,MapPin,Phone} from 'lucide-react';
+import {ArrowUpRight,ArrowRight,Plane,Globe2,HeartHandshake,Compass,MapPin,Phone} from 'lucide-react';
 import UmrahCampaign from './umrah-campaign';
 import {useAnanLanguage} from './anan-language';
 const copy={
@@ -14,9 +15,28 @@ const serviceLinks=['/services','/services','/#umrah','/destinations'];
 const photos=['/images/hero.jpg','/images/dubai.jpg','/images/umrah.jpg'];
 export default function HomePage(){
 const {lang}=useAnanLanguage();const t=copy[lang];
+const [active,setActive]=useState<number>(2);
 return <main className="ed-home" lang={lang}>
-<section className="ed-hero"><div className="ed-hero-wrap"><div className="ed-hero-copy"><h1>{t.title}<br/><em>{t.accent}</em></h1><p className="ed-lead">{t.lead}</p><div className="ed-hero-actions"><Link href="/contact" className="ed-primary">{t.plan}<ArrowUpRight size={21}/></Link><Link href="/#umrah" className="ed-text-link">{t.discover}<ArrowRight size={18}/></Link></div><a className="ed-scroll" href="#umrah"><ArrowDown size={16}/>{t.scroll}</a></div>
-<div className="ed-hero-art"><div className="ed-art-orbit"/><div className="ed-art-photo"><Image src="/images/umrah.jpg" alt={t.places[2][0]} fill priority sizes="(max-width: 760px) 100vw, 50vw"/><div className="ed-art-shade"/><span className="ed-art-label"><MapPin size={15}/>{t.places[2][0]}</span></div><div className="ed-art-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" strokeWidth=".8" strokeDasharray="2 4"/><path d="M50 19v62M19 50h62M28 28l44 44M72 28L28 72" stroke="currentColor" strokeWidth=".8"/><path d="M50 31l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="currentColor"/></svg></div><span className="ed-art-index">01 — 03</span></div></div><div className="ed-hero-foot"><span>ANAN TRAVEL</span><span>{t.caption}</span></div></section>
+<section className="journey">
+  <Image key={active} src={photos[active]} alt="" fill priority sizes="100vw" />
+  <div className="journey-inner">
+    <div className="journey-copy">
+      <div className="journey-kicker"><Plane size={18}/>{t.kicker}</div>
+      <h1>{t.title}<br/><em>{t.accent}</em></h1>
+      <p>{t.lead}</p>
+      <div className="ed-hero-actions">
+        <Link href="/contact" className="ed-primary">{t.plan}<ArrowUpRight size={20}/></Link>
+        <Link href={active===2?'#umrah':'/destinations'} className="ed-text-link">{active===2?t.discover:t.more}<ArrowRight size={18}/></Link>
+      </div>
+    </div>
+    <div className="journey-picker" role="group" aria-label={t.destTag}>
+      {[2,0,1].map((i,index)=>
+        <button key={i} type="button" aria-pressed={active===i} onClick={()=>setActive(i)}>
+          <span>0{index+1}</span>{t.places[i][0]}
+        </button>)}
+    </div>
+  </div>
+</section>
 <UmrahCampaign/>
 <section className="ed-section ed-services" id="services"><div className="ed-section-intro"><p className="ed-eyebrow"><span/>{t.serviceTag}</p><h2>{t.serviceTitle}</h2><p>{t.serviceLead}</p></div><div className="ed-service-list">{t.services.map(([name,desc],i)=>{const Icon=icons[i];return <Link key={i} href={serviceLinks[i]}><small>0{i+1}</small><Icon size={26} strokeWidth={1.4}/><div><h3>{name}</h3><p>{desc}</p></div><ArrowUpRight className="ed-service-arrow" size={22}/></Link>})}</div></section>
 <section className="ed-destinations"><div className="ed-section"><div className="ed-dest-head"><div><p className="ed-eyebrow"><span/>{t.destTag}</p><h2>{t.destTitle}</h2><p>{t.destLead}</p></div><Link href="/destinations" className="ed-text-link">{t.more}<ArrowRight size={18}/></Link></div><div className="ed-dest-grid">{t.places.map(([name,desc],i)=><Link key={i} className={'ed-dest ed-dest-'+i} href={i===2?'/#umrah':'/destinations'}><div className="ed-dest-image"><Image src={photos[i]} alt={name} fill sizes="(max-width: 760px) 85vw, 33vw"/></div><div className="ed-dest-label"><div><small>0{i+1}</small><h3>{name}</h3><p>{desc}</p></div><ArrowUpRight size={22}/></div></Link>)}</div></div></section>
