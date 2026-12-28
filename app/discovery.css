@@ -20,3 +20,29 @@ body :focus-visible{outline:3px solid #ae8114;outline-offset:4px}
 @media(max-width:760px){.advice{grid-template-columns:1fr;padding:32px 0}.links{grid-template-columns:repeat(2,minmax(0,1fr))}.links a{flex-direction:column;justify-content:center;text-align:center;font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.links svg{transition:transform .2s}.links a:hover svg{transform:translateY(-3px)}}
 @media(max-width:760px){.discover,.trail,.content-hero h1,.journey-picker button{overflow-wrap:anywhere}.links a{min-width:0}.ed-header .ed-menu-button,.ed-header select{min-height:44px}.site-footer nav.site-social-row{justify-content:flex-start}}
+
+.ed-home .journey>img{animation:none;opacity:0;transition:opacity .85s ease,transform 1s ease;transform:scale(1.04)}
+.ed-home .journey>img.current-photo{opacity:1;transform:scale(1)}
+.journey{overflow:hidden}
+.slide-toggle{display:grid;place-items:center;margin:0 0 12px auto;width:44px;height:44px;border:1px solid #fff9;background:#081528ba;color:white;border-radius:50%;cursor:pointer}
+.ed-home #umrah .sacred-panel{color:#faf8f2;overflow:hidden;gap:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#umrah .sacred-panel .sacred-visual{border-radius:0}
+#umrah .sacred-panel .sacred-copy{min-width:0;padding:clamp(22px,3vw,48px);overflow-wrap:anywhere}
+#umrah .sacred-copy h2,#umrah .sacred-route strong{color:#fff}
+#umrah .sacred-copy p,#umrah .sacred-date small{color:#e3ebf5}
+#umrah .sacred-top,#umrah .sacred-date,#umrah .sacred-route svg{color:#f3d595;border-color:#ffffff40}
+#umrah .sacred-copy a.sacred-cta{color:#081528!important;background:#f3d595;border-radius:12px;white-space:normal}
+#umrah .sacred-route{flex-direction:column;align-items:flex-start}
+#umrah .sacred-route span{display:none}
+#umrah .sacred-route div{flex:auto}
+@media(max-width:950px){
+.ed-home #umrah .sacred-panel{grid-template-columns:minmax(0,1fr)}
+#umrah .sacred-panel .sacred-copy{padding:24px 20px}
+#umrah .sacred-copy h2{font-size:clamp(28px,8vw,40px)}
+#umrah .sacred-image-label{flex-wrap:wrap;gap:6px;font-size:14px}
+#umrah .sacred-image-label img{display:none}
+body.reading-umrah :is(.anan-contact-fabs,.ananbot-launcher,.back-to-top){visibility:hidden!important;pointer-events:none!important}
+.ed-home .journey-inner{padding-top:90px}
+.slide-toggle{margin-right:auto;margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){.ed-home .journey>img{transform:none}}

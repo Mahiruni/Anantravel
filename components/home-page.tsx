@@ -1,5 +1,6 @@
 'use client';
-import {useState} from 'react';
+import {Pause,Play} from 'lucide-react';
+import {useState,useEffect} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {ArrowUpRight,ArrowRight,Plane,Globe2,HeartHandshake,Compass,MapPin,Phone} from 'lucide-react';
@@ -16,9 +17,32 @@ const photos=['/images/hero.jpg','/images/dubai.jpg','/images/umrah.jpg'];
 export default function HomePage(){
 const {lang}=useAnanLanguage();const t=copy[lang];
 const [active,setActive]=useState<number>(2);
+const [paused,setPaused]=useState(false);
+const [visible,setVisible]=useState(false);
+useEffect(()=>{
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const sync=()=>setPaused(motion.matches);
+ sync();motion.addEventListener('change',sync);
+ const hero=document.querySelector('.journey')!;
+ const panel=document.querySelector('.sacred-panel')!;
+ const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+    if(entry.target===hero)setVisible(entry.isIntersecting);
+    if(entry.target===panel)document.body.classList.toggle('reading-umrah',entry.isIntersecting);
+   }
+ });
+ observer.observe(hero);observer.observe(panel);
+ return ()=>{observer.disconnect();motion.removeEventListener('change',sync);document.body.classList.remove('reading-umrah')};
+},[]);
+useEffect(()=>{
+ if(paused||!visible)return;
+ const timer=setInterval(()=>{if(!document.hidden)setActive(i=>(i+1)%photos.length)},5500);
+ return ()=>clearInterval(timer);
+},[paused,visible,active]);
+const label={en:['Pause slideshow','Play slideshow'],am:['ተንሸራታቹን አቁም','ተንሸራታቹን አስጀምር'],om:['Suuraawwan dhaabi','Suuraawwan jalqabi']}[lang][paused?1:0];
 return <main className="ed-home" lang={lang}>
 <section className="journey">
-  <Image key={active} src={photos[active]} alt="" fill priority sizes="100vw" />
+  {photos.map((src,i)=><Image key={src} src={src} className={i===active?'current-photo':''} alt="" fill priority={i===2} sizes="100vw" />)}
   <div className="journey-inner">
     <div className="journey-copy">
       <div className="journey-kicker"><Plane size={18}/>{t.kicker}</div>
@@ -29,11 +53,12 @@ return <main className="ed-home" lang={lang}>
         <Link href={active===2?'#umrah':'/destinations'} className="ed-text-link">{active===2?t.discover:t.more}<ArrowRight size={18}/></Link>
       </div>
     </div>
+    <div><button type="button" className="slide-toggle" aria-label={label} title={label} onClick={()=>setPaused(v=>!v)}>{paused?<Play size={18}/>:<Pause size={18}/>}</button>
     <div className="journey-picker" role="group" aria-label={t.destTag}>
       {[2,0,1].map((i,index)=>
         <button key={i} type="button" aria-pressed={active===i} onClick={()=>setActive(i)}>
           <span>0{index+1}</span>{t.places[i][0]}
-        </button>)}
+        </button>)}</div>
     </div>
   </div>
 </section>
